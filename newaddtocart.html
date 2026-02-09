@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add To Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="icon" href="./img/logooo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 2rem;
+            padding-left: 2rem;
+            background-color: rgba(128, 128, 128, 0.136);
+        }
+
+        .nav_active {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            left: 0;
+            background-color: white;
+            box-shadow: 15px 0px 25px rgba(0, 0, 0, 0.699);
+        }
+
+        ul li {
+            display: inline-block;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+            margin: 0 20px;
+        }
+
+        .container {
+            width: 100%;
+            height: auto;
+            margin-top: 2rem;
+        }
+
+        .container h1 {
+            font-size: 35px;
+            text-align: center;
+            color: red;
+
+        }
+
+        .cart {
+            display: inline-block;
+        }
+
+        .product-card {
+            margin-top: 3rem;
+            width: 100%;
+            height: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .card-one {
+            width: 100%;
+            height: auto;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .card-head {
+            margin-bottom: 1rem;
+            width: 300px;
+            height: 300px;
+        }
+
+        .card-head .cart_img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-badge .pro_name {
+            font-size: 25px;
+        }
+
+        .btn {
+            color: white;
+            width: 100px;
+            height: 40px;
+            background-color: black;
+            border: none;
+            font-size: 17px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .btn1 {
+            width: 100px;
+            height: 40px;
+            background-color: orangered;
+            border: none;
+            font-size: 17px;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn1 a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .hover-content {
+            margin-top: 1rem;
+        }
+
+        .add_nav {
+            height: 96vh;
+            width: 30%;
+            background-color: white;
+            position: absolute;
+            top: 80px;
+            right: 0px;
+            transform: translate(110%);
+            transition: all 0.5s;
+            padding: 0.8rem;
+            overflow-y: scroll;
+        }
+
+        .add_nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .add_active {
+            transform: translate(0%);
+        }
+
+        .cart_number {
+            position: absolute;
+            top: 1.5rem;
+            right: 2.5rem;
+            background-color: black;
+            color: white;
+            font-weight: 700;
+            height: 20px;
+            width: 20px;
+            text-align: center;
+            padding: 1px;
+            border-radius: 50%;
+        }
+
+        #cart_button {
+            position: relative;
+        }
+
+        .floating_nav h2 {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .floating_nav ul li {
+            text-align: center;
+            padding: 10px 0;
+            font-size: 18px;
+            font-weight: 800;
+
+        }
+
+        #cross {
+            color: red;
+            font-family: Calibri;
+            cursor: pointer;
+        }
+
+        .floating_nav ul {
+            flex-direction: column;
+            display: flex;
+            width: 100%;
+        }
+
+        #list_flex {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        #addedCart_items li {
+            flex-direction: row;
+            display: flex;
+        }
+
+        #list {
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            border-bottom: 1px solid black;
+        }
+
+        #citem_img {
+            height: 80px;
+            width: 80px;
+        }
+
+        .cart_total {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            border-top: 2px solid black;
+            text-align: center;
+        }
+
+
+        @media screen and (max-width:576px) {
+            .navbar {
+                width: 100%;
+                height: 80px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-right: 2rem;
+                padding-left: 2rem;
+                background-color: rgba(128, 128, 128, 0.136);
+            }
+
+            .nav_active {
+                width: 100%;
+                height: 100px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                left: 0;
+                background-color: white;
+                box-shadow: 15px 0px 25px rgba(0, 0, 0, 0.699);
+            }
+
+            .product-card {
+                margin-top: 3rem;
+                width: 100%;
+                height: auto;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                margin-left: 0rem;
+            }
+
+            .add_nav {
+                height: 96vh;
+                width: 100%;
+                background-color: white;
+                position: absolute;
+                top: 80px;
+                right: 0px;
+                transform: translate(110%);
+                transition: all 0.5s;
+                padding: 0.8rem;
+                overflow-y: scroll;
+                display: none;
+            }
+
+            .add_nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .add_active {
+                transform: translate(0%);
+                display: block;
+            }
+        }
+
+        @media screen and (min-width:577px) and (max-width:913px) {
+            .navbar {
+                width: 100%;
+                height: 80px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-right: 2rem;
+                padding-left: 2rem;
+                background-color: rgba(128, 128, 128, 0.136);
+            }
+
+            .nav_active {
+                width: 100%;
+                height: 100px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                left: 0;
+                background-color: white;
+                box-shadow: 15px 0px 25px rgba(0, 0, 0, 0.699);
+            }
+
+            .product-card {
+                margin-top: 3rem;
+                width: 100%;
+                height: auto;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .add_nav {
+                height: 96vh;
+                width: 50%;
+                background-color: white;
+                position: absolute;
+                top: 80px;
+                right: 0px;
+                transform: translate(110%);
+                transition: all 0.5s;
+                padding: 0.8rem;
+                overflow-y: scroll;
+                display: none;
+            }
+
+            .add_nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .add_active {
+                transform: translate(0%);
+                display: block;
+            }
+        }
+
+        @media screen and (min-width:914px) and (max-width:1281px) {
+            .navbar {
+                width: 100%;
+                height: 80px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-right: 2rem;
+                padding-left: 2rem;
+                background-color: rgba(128, 128, 128, 0.136);
+            }
+
+            .nav_active {
+                width: 100%;
+                height: 100px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                left: 0;
+                background-color: white;
+                box-shadow: 15px 0px 25px rgba(0, 0, 0, 0.699);
+            }
+
+            .product-card {
+                margin-top: 3rem;
+                width: 100%;
+                height: auto;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .add_nav {
+                height: 96vh;
+                width: 50%;
+                background-color: white;
+                position: absolute;
+                top: 80px;
+                right: 0px;
+                transform: translate(110%);
+                transition: all 0.5s;
+                padding: 0.8rem;
+                overflow-y: scroll;
+                display: none;
+            }
+
+            .add_nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .add_active {
+                transform: translate(0%);
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div>
+            <h1>LOGO</h1>
+        </div>
+
+        <ul>
+            <li><a href="./newaddtocart.html">Home</a></li>
+            <div class="cart">
+                <li>
+                    <a href="#"><i class="fa-sharp-duotone fa-solid fa-cart-arrow-down" id="cart_button"></i></a>
+                </li>
+                <p class="cart_number">0</p>
+            </div>
+        </ul>
+    </nav>
+
+    <div class="add_nav">
+        <h2>Add to Cart</h2>
+        <ul id="addedCart_items">
+            <li></li>
+        </ul>
+        <div class="cart_total">
+            <h3>Total : Rs. <span id="total">0</span></h3>
+        </div>
+
+    </div>
+    <section class="container">
+        <h1>Our Products</h1>
+        <div class="product-card">
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/clothes/1.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton Cloths</p>
+                    <p>Rs.<span class="cart_price">1,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img1.html">Buy Now</a></button>
+                </div>
+            </div>
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/clothes/2.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton Cloths</p>
+                    <p>Rs.<span class="cart_price">2,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img2.html">Buy Now</a></button>
+                </div>
+            </div>
+
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/clothes/3.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton T-shirt</p>
+                    <p>Rs.<span class="cart_price ">3,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img3.html">Buy Now</a></button>
+                </div>
+            </div>
+
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/clothes/4.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton T-shirt</p>
+                    <p>Rs.<span class="cart_price ">4,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img4.html">Buy Now</a></button>
+                </div>
+            </div>
+
+
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/shop/1.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton T-shirt</p>
+                    <p>Rs.<span class="cart_price ">999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img5.html">Buy Now</a></button>
+                </div>
+            </div>
+
+
+
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/shop/3.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton Bags</p>
+                    <p>Rs.<span class="cart_price">4,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img6.html">Buy Now</a></button>
+                </div>
+            </div>
+
+
+
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/shop/5.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton Cap</p>
+                    <p>Rs.<span class="cart_price">2,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img7.html">Buy Now</a></button>
+                </div>
+            </div>
+
+
+
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/shop/6.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton jacket</p>
+                    <p>Rs.<span class="cart_price">3,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img8.html">Buy Now</a></button>
+                </div>
+            </div>
+
+
+
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/shop/11.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton Cap</p>
+                    <p>Rs.<span class="cart_price">4,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img9.html">Buy Now</a></button>
+                </div>
+            </div>
+             
+            <button onclick="handleClick()">Click</button>
+
+            <div class="card-one">
+                <div class="card-head">
+                    <img src="./img/shop/20.jpg" class="cart_img" alt="">
+                </div>
+
+                <div class="card-badge">
+                    <p class="pro_name">Cotton dress</p>
+                    <p>Rs.<span class="cart_price" id="cart_price">5,999</span></p>
+                </div>
+                <div class="hover-content">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="./imageindexfiles/img10.html">Buy Now</a></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="./script.js">
+    </script>
+</body>
+
+</html>

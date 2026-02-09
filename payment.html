@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>payment_section</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 2rem;
+            padding-left: 2rem;
+            background-color: white;
+        }
+
+        ul li {
+            display: inline-block;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+            margin: 0 20px;
+        }
+
+        .cart {
+            display: inline-block;
+        }
+
+        .cart_number {
+            position: absolute;
+            top: 1rem;
+            right: 2.5rem;
+            background-color: black;
+            color: white;
+            font-weight: 700;
+            height: 20px;
+            width: 20px;
+            text-align: center;
+            padding: 1px;
+            border-radius: 50%;
+        }
+
+        #cart_button {
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            height: 100Vh;
+            background-color: rgba(128, 128, 128, 0.274);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        form {
+            width: 40%;
+            height: auto;
+            border-radius: 10px;
+            background-color: white;
+        }
+
+        .pay h1 {
+            margin-bottom: 2.5rem;
+            margin-left: 2rem;
+            font-size: 28px;
+            font-weight: 700;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .pay h1::after {
+            content: "";
+            position: absolute;
+            width: 30rem;
+            border: 1px dotted gray;
+            top: 40px;
+            left: 0%;
+        }
+
+        .pay_with h3 {
+            margin-bottom: 10px;
+            margin-left: 2rem;
+        }
+
+        .pay_with-1 {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .pay_with-1 input[type="radio"] {
+            display: none;
+        }
+
+        .pay_with-1 label {
+            position: relative;
+            padding-left: 28px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #000;
+        }
+
+        .pay_with-1 label::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 1px;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #aaa;
+            border-radius: 50%;
+        }
+
+        .pay_with-1 input[type="radio"]:checked+label::before {
+            border: 2px solid #22c55e;
+        }
+
+        .pay_with-1 input[type="radio"]:checked+label::after {
+            content: "";
+            position: absolute;
+            left: 4.5px;
+            top: 5.5px;
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .pay_with img {
+            margin-left: 2rem;
+        }
+
+        .Card_num1 label {
+            margin-left: 2rem;
+            margin-top: 1rem;
+            font-size: 18px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .card-input {
+            position: relative;
+        }
+
+        .card-input input {
+            margin-bottom: 1rem;
+            margin-left: 2rem;
+            width: 85%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgb(116, 113, 113);
+            font-size: 16px;
+        }
+
+        .small-logo {
+            position: absolute;
+            right: 10%;
+            top: 12px;
+            height: 25px;
+        }
+
+        .row {
+            display: flex;
+            gap: 5px;
+            margin-left: 2rem;
+            margin-top: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .row input {
+            margin-top: 5px;
+            width: 88%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid gray;
+        }
+
+        .row label {
+            margin-top: 1rem;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .save {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 20px 2rem;
+            color: #5f5757;
+        }
+
+        .pay-btn {
+            margin-bottom: 1rem;
+            width: 90%;
+            margin-left: 2rem;
+            padding: 15px;
+            background: #36c76a;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .pay-btn:hover {
+            background: #2fb45f;
+        }
+
+        .privacy {
+            margin-bottom: 1rem;
+            margin-left: 2rem;
+            font-size: 17px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        /* BANK TRANSFER */
+        .bank-section {
+            display: none;
+            margin: 1rem 2rem;
+        }
+
+        .bank-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .bank-dropdown {
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .bank-list {
+            display: none;
+            margin-top: 8px;
+            background: #f7f7f7;
+            border-radius: 10px;
+        }
+
+        .bank-list div {
+            padding: 14px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .bank-list div:hover {
+            background: #eaeaea;
+            color: #000;
+        }
+
+        .crypto-section {
+            display: none;
+            margin: 1rem 2rem;
+        }
+
+        .crypto-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .crypto-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .crypto-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .radio-circle {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #22c55e;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .crypto-item input:checked+.radio-circle::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            position: absolute;
+            top: 2.5px;
+            left: 2.5px;
+        }
+
+        .coin {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+
+        .crypto-item input {
+            display: none;
+        }
+
+        .coin {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* colors */
+        .btc {
+            background: orange;
+        }
+
+        .eth {
+            background: #627eea;
+        }
+
+        .bch {
+            background: #0ac18e;
+        }
+
+        .dash {
+            background: #1c75bc;
+        }
+
+        .ltc {
+            background: gray;
+        }
+
+        .zec {
+            background: #f4b728;
+        }
+
+        .usdt {
+            background: #26a17b;
+        }
+
+        p {
+            color: red;
+            margin-left: 2rem;
+        }
+
+        @media screen and (max-width:576px) {
+            .navbar {
+                width: 100%;
+                height: 80px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-right: 2rem;
+                padding-left: 2rem;
+                background-color: white;
+            }
+
+            .container {
+                margin-top: 0rem;
+                width: 100%;
+                height: 90vh;
+                background-color: rgba(128, 128, 128, 0.274);
+                display: flex;
+                justify-content:center;
+                align-items: center;
+            }
+
+            form {
+                margin-top: 6rem;
+                width: 100%;
+                height: auto;
+                border-radius: 10px;
+                background-color: white;
+            }
+
+            .pay h1::after {
+                content: "";
+                position: absolute;
+                width: 20rem;
+                border: 1px dotted gray;
+                top: 40px;
+                left: 0%;
+            }
+
+            .pay_with h3 {
+                margin-left: 1rem;
+            }
+
+            .pay h1 {
+                margin-left: 1rem;
+            }
+
+            .pay_with-1 {
+                margin-left: 1rem;
+            }
+
+            .Card_num1 {
+                margin-left: -1rem;
+            }
+
+            .row {
+                margin-left: 1rem;
+            }
+
+            .pay-btn {
+                margin-left: 1rem;
+            }
+
+            .privacy {
+                margin-left: 1rem;
+            }
+        }
+
+        @media screen and (min-width:577px) and (max-width:913px) {
+            .navbar {
+                width: 100%;
+                height: 80px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-right: 2rem;
+                padding-left: 2rem;
+                background-color: white;
+            }
+
+            .container {
+                margin-top: 2rem;
+                width: 100%;
+                height: 90Vh;
+                background-color: rgba(128, 128, 128, 0.274);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            form {
+                margin-top: 6rem;
+                width: 80%;
+                height: auto;
+                border-radius: 10px;
+                background-color: white;
+            }
+
+            .pay h1::after {
+                content: "";
+                position: absolute;
+                width: 20rem;
+                border: 1px dotted gray;
+                top: 40px;
+                left: 0%;
+            }
+
+            .pay_with h3 {
+                margin-left: 1rem;
+            }
+
+            .pay h1 {
+                margin-left: 1rem;
+            }
+
+            .pay_with-1 {
+                margin-left: 1rem;
+            }
+
+            .Card_num1 {
+                margin-left: -1rem;
+            }
+
+            .row {
+                margin-left: 1rem;
+            }
+
+            .pay-btn {
+                margin-left: 1rem;
+            }
+
+            .privacy {
+                margin-left: 1rem;
+            }
+        }
+
+        @media screen and (min-width:914px) and (max-width:1029px) {
+            .navbar {
+                width: 100%;
+                height: 80px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-right: 2rem;
+                padding-left: 2rem;
+                background-color: white;
+            }
+
+            .container {
+                margin-top: 2rem;
+                width: 100%;
+                height: 90Vh;
+                background-color: rgba(128, 128, 128, 0.274);
+                display: flex;
+                justify-content: center;
+                align-items:center;
+            }
+
+            form {
+                margin-top: 0rem;
+                width: 80%;
+                height: auto;
+                border-radius: 10px;
+                background-color: white;
+            }
+
+            .pay h1::after {
+                content: "";
+                position: absolute;
+                width: 30rem;
+                border: 1px dotted gray;
+                top: 40px;
+                left: 0%;
+            }
+
+            .pay_with h3 {
+                margin-left: 2rem;
+            }
+
+            .pay h1 {
+                margin-left: 2rem;
+            }
+
+            .pay_with-1 {
+                margin-left: 2rem;
+            }
+
+            .Card_num1 {
+                margin-left: 0.3rem;
+            }
+
+            .row {
+                margin-left: 2rem;
+            }
+
+            .pay-btn {
+                margin-left: 2rem;
+            }
+
+            .privacy {
+                margin-left: 2rem;
+            }
+            .small-logo
+            {
+                right: 6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div>
+            <h1>LOGO</h1>
+        </div>
+
+        <ul>
+            <li><a href="./newaddtocart.html">Home</a></li>
+            <div class="cart">
+                <li>
+                    <a href="#"><i class="fa-sharp-duotone fa-solid fa-cart-arrow-down" id="cart_button"></i></a>
+                </li>
+                <p class="cart_number">0</p>
+            </div>
+        </ul>
+    </nav>
+    <div class="container">
+        <form action="#">
+            <section>
+                <div class="pay">
+                    <h1>Payment</h1>
+                </div>
+
+                <div class="pay_with">
+                    <h3>Pay With:</h3>
+
+                    <div class="pay_with-1">
+                        <input type="radio" id="card" name="payment" value="card">
+                        <label for="card">Card</label><br>
+
+                        <input type="radio" id="bank" name="payment" value="bank_transfer">
+                        <label for="bank">Bank Transfer</label><br>
+
+                        <input type="radio" id="crypto" name="payment" value="cryptocurrency">
+                        <label for="crypto">Cryptocurrency</label>
+
+                    </div>
+                    <img src="./img/visa.png" alt="" id="visa_img">
+                </div>
+
+                <div class="Card_num1">
+                    <label>Card Number</label>
+                    <div class="card-input">
+                        <input type="text" placeholder="5399 0000 0000 0000" id="Card_input">
+                        <img src="./img/visa1.png" class="small-logo">
+                    </div>
+                </div>
+
+                <p id="carderror"></p>
+
+                <div class="row">
+                    <div>
+                        <label>Expiration Date</label>
+                        <input type="text" placeholder="MM/YY" id="Expire_date">
+                    </div>
+
+                    <div>
+                        <label>CVV</label>
+                        <input type="password" placeholder="***" id="password">
+                    </div>
+                </div>
+                <p id="dateerror"></p>
+                <p id="Cverror"></p>
+
+                <div class="save">
+                    <input type="checkbox">
+                    <span>Save card details</span>
+                </div>
+
+                <section>
+                    <!-- BANK TRANSFER SECTION -->
+                    <div class="bank-section" id="bankSection">
+
+                        <label class="bank-title">Choose your bank</label>
+
+                        <div class="bank-dropdown" onclick="toggleBank()">
+                            <span id="bankSelected">Choose your bank</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+
+                        <div class="bank-list" id="bankList">
+                            <div onclick="selectBank('Access Bank')">Access Bank</div>
+                            <div onclick="selectBank('United Bank for Africa (UBA)')">
+                                United Bank for Africa (UBA)
+                            </div>
+                            <div onclick="selectBank('First Bank')">First Bank</div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section>
+                    <!-- CRYPTO SECTION -->
+                    <div class="crypto-section" id="cryptoSection">
+
+                        <h3>Select Cryptocurrencies</h3>
+
+                        <div class="crypto-grid">
+
+                            <label class="crypto-item">
+                                <input type="radio" name="crypto" value="Bitcoin">
+                                <span class="radio-circle"></span>
+                                <span class="coin btc">₿</span>
+                                Bitcoin
+                            </label>
+
+                            <label class="crypto-item">
+                                <input type="radio" name="crypto" value="Ethereum">
+                                <span class="radio-circle"></span>
+                                <span class="coin eth">*</span>
+                                Ethereum
+                            </label>
+
+                            <label class="crypto-item">
+                                <input type="radio" name="crypto" value="Bitcoin Cash">
+                                <span class="radio-circle"></span>
+                                <span class="coin bch">₿</span>
+                                Bitcoin Cash
+                            </label>
+
+                            <label class="crypto-item">
+                                <input type="radio" name="crypto" value="Dash">
+                                <span class="radio-circle"></span>
+                                <span class="coin dash">D</span>
+                                Dash
+                            </label>
+
+                            <label class="crypto-item">
+                                <input type="radio" name="crypto" value="Litecoin">
+                                <span class="radio-circle"></span>
+                                <span class="coin ltc">Ł</span>
+                                Litecoin
+                            </label>
+
+                            <label class="crypto-item">
+                                <input type="radio" name="crypto" value="Zcash">
+                                <span class="radio-circle"></span>
+                                <span class="coin zec">Z</span>
+                                Zcash
+                            </label>
+
+                            <label class="crypto-item">
+                                <input type="radio" name="crypto" value="USDT">
+                                <span class="radio-circle"></span>
+                                <span class="coin usdt">₮</span>
+                                USDT (TRC-20)
+                            </label>
+
+                        </div>
+                    </div>
+
+                </section>
+
+                <button class="pay-btn" onclick="handleForm()">Pay</button>
+
+                <p class="privacy">
+                    Your personal data will be used to process your order, support your experience throughout this
+                    website,
+                    and for other purposes described in our privacy policy.
+                </p>
+            </section>
+        </form>
+    </div>
+
+
+    <script>
+        const cardRadio = document.getElementById("card");
+        const bankRadio = document.getElementById("bank");
+
+        const cardSection = document.querySelector(".Card_num1");
+        const rowSection = document.querySelector(".row");
+        const saveSection = document.querySelector(".save");
+
+        const bankSection = document.getElementById("bankSection");
+        const bankList = document.getElementById("bankList");
+        const bankSelected = document.getElementById("bankSelected");
+
+        const cryptoRadio = document.getElementById("crypto");
+        const cryptoSection = document.getElementById("cryptoSection");
+
+        const Visa_img = document.getElementById("visa_img")
+
+
+        // toggle card / bank section
+        cardRadio.addEventListener("change", () => {
+            cardSection.style.display = "block";
+            rowSection.style.display = "flex";
+            saveSection.style.display = "flex";
+            bankSection.style.display = "none";
+            cryptoSection.style.display = "none";
+        });
+
+        bankRadio.addEventListener("change", () => {
+            cardSection.style.display = "none";
+            rowSection.style.display = "none";
+            saveSection.style.display = "none";
+            bankSection.style.display = "block";
+            cryptoSection.style.display = "none";
+        });
+
+        function toggleBank() {
+            bankList.style.display =
+                bankList.style.display === "block" ? "none" : "block";
+        }
+
+        function selectBank(bank) {
+            bankSelected.innerText = bank;
+            bankSelected.style.color = "#000";
+            bankList.style.display = "none";
+        }
+
+        cryptoRadio.addEventListener("change", () => {
+            cardSection.style.display = "none";
+            rowSection.style.display = "none";
+            saveSection.style.display = "none";
+            bankSection.style.display = "none";
+            cryptoSection.style.display = "block";
+        });
+
+        // form validation
+
+        function handleForm() {
+            let Card = document.getElementById("Card_input").value;
+            let Expire = document.getElementById("Expire_date").value;
+            let password = document.getElementById("password").value;
+
+            document.getElementById("carderror").textContent = "";
+            document.getElementById("dateerror").textContent = "";
+            document.getElementById("Cverror").textContent = "";
+
+            if (Card.trim() === "") {
+                document.getElementById("carderror").textContent = "Bank Number cannot be null";
+            }
+            else if (Expire.trim() === "") {
+                document.getElementById("dateerror").textContent = "Expire Date cannot be null";
+            }
+            else if (password.trim() === "") {
+                document.getElementById("Cverror").textContent = "password cannot be null";
+            }
+            else {
+                alert("Payment successfull");
+            }
+
+        }
+
+    </script>
+</body>
+
+</html>

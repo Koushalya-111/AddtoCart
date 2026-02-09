@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .container {
+            width: 100%;
+            height: 99vh;
+            background-color: rgba(128, 128, 128, 0.253);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .card {
+            width: 50%;
+            height: 60vh;
+            background-color: #fff;
+            display: flex;
+            gap: 0.5rem;
+            border-radius: 7px;
+            position: relative;
+        }
+
+        .card_image {
+            height: 100%;
+            width: 100%;
+        }
+
+        .card_image img {
+            height: 100%;
+            width: 100%;
+            border-top-left-radius: 7px;
+            border-bottom-left-radius: 7px;
+        }
+
+        .card_content {
+            width: 50%;
+            padding: 2.5rem 0;
+            line-height: 2;
+            margin: 0 1.2rem;
+        }
+
+        p {
+            color: black;
+            font-weight: 700;
+            font-size: 30px;
+        }
+
+        .span {
+            color: black;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        h4 {
+            color: teal;
+        }
+
+        .size {
+            width: 98%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .size .size_2 {
+            border: 2px solid rgba(128, 128, 128, 0.185);
+            width: 100px;
+
+            text-align: center;
+        }
+
+        .size .size_2:hover {
+            background-color: rgba(128, 128, 128, 0.112);
+            cursor: pointer;
+        }
+
+        .size .size_1 {
+            width: 100px;
+            height: 25px;
+            text-align: center;
+            color: teal;
+        }
+
+        .buttons {
+            display: flex;
+            margin: 1.5rem 0;
+            gap: 0.5rem;
+        }
+
+        .btn {
+
+            color: white;
+            width: 100%;
+            height: 40px;
+            background-color: black;
+            border: none;
+            font-size: 17px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .btn1 {
+
+            width: 100%;
+            height: 40px;
+            background-color: orangered;
+            border: none;
+            font-size: 17px;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn1 a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .a1 {
+            background-color: rgba(128, 128, 128, 0.349);
+            position: absolute;
+            top: 88%;
+            right: 0.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .a1:hover {
+            background-color: rgba(128, 128, 128, 0.184);
+            cursor: pointer;
+        }
+
+        .a1 i {
+            color: white;
+        }
+
+        #hr {
+            height: 96%;
+            margin: auto;
+            border: 1px solid rgba(128, 128, 128, 0.481);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 2rem;
+            padding-left: 2rem;
+            background-color: white;
+        }
+
+        .nav_active {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            left: 0;
+            background-color: white;
+            box-shadow: 15px 0px 25px rgba(0, 0, 0, 0.699);
+        }
+
+        ul li {
+            display: inline-block;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+            margin: 0 20px;
+        }
+
+        .cart {
+            display: inline-block;
+        }
+
+        .cart_number {
+            position: absolute;
+            top: 1rem;
+            right: 2.3rem;
+            background-color: black;
+            color: white;
+            font-size: 20px;
+            font-weight: 400;
+            height: 25px;
+            width: 20px;
+            text-align: center;
+            padding: 1px;
+            border-radius: 50%;
+        }
+
+        #cart_button {
+            position: relative;
+        }
+
+        @media screen and (max-width:576px) {
+            .container {
+                background-color: #fff;
+                width: 100%;
+                height: auto;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+            }
+
+            .card {
+                width: 90%;
+                height: 50vh;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                border-radius: 7px;
+                position: relative;
+            }
+
+            .card_content {
+                width: 100%;
+                padding: 0 0;
+                line-height: 2;
+                margin: 0 0;
+            }
+
+            .a1 {
+                background-color: rgba(128, 128, 128, 0.349);
+                position: absolute;
+                top: 201%;
+                right: 0.5rem;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                justify-content: center;
+                border-radius: 50%;
+            }
+        }
+
+        @media screen and (min-width:577px) and (max-width:913px) {
+            .container {
+                margin-top: 3rem;
+                background-color: #fff;
+                width: 100%;
+                height: auto;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+            }
+
+            .card {
+                width: 90%;
+                height: 60vh;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                border-radius: 7px;
+                position: relative;
+            }
+
+            .card_content {
+                width: 100%;
+                padding: 0 0;
+                line-height: 2;
+                margin: 0 0;
+            }
+
+            .a1 {
+                background-color: rgba(128, 128, 128, 0.349);
+                position: absolute;
+                top: 165%;
+                right: 0.5rem;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                justify-content: center;
+                border-radius: 50%;
+            }
+
+            p {
+                color: black;
+                font-weight: 700;
+                font-size: 40px;
+            }
+
+            .span {
+                color: black;
+                font-weight: 700;
+                font-size: 25px;
+            }
+
+            h4 {
+                color: teal;
+                font-size: 25px;
+            }
+
+            h5 {
+                font-size: 20px;
+                margin-bottom: 1rem;
+            }
+
+            .size_1 {
+                font-size: 30px;
+                margin-top: -2.5rem;
+            }
+        }
+
+        @media screen and (min-width:914px) and (max-width:1029px) {
+            .container {
+                width: 100%;
+                height: 99vh;
+                background-color: rgba(128, 128, 128, 0.253);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+            }
+
+            .card {
+                width: 95%;
+                height: 45vh;
+                background-color: #fff;
+                display: flex;
+                gap: 0.5rem;
+                border-radius: 7px;
+                position: relative;
+            }
+
+            .card_content {
+                width: 60%;
+                padding: 2.5rem 0;
+                line-height: 2;
+                margin: 0 1.2rem;
+            }
+
+            .a1 {
+                background-color: rgba(128, 128, 128, 0.349);
+                position: absolute;
+                top: 75%;
+                right: 0.5rem;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                justify-content: center;
+                border-radius: 50%;
+            }
+
+            p {
+                color: black;
+                font-weight: 700;
+                font-size: 40px;
+            }
+
+            .span {
+                color: black;
+                font-weight: 700;
+                font-size: 25px;
+            }
+
+            h4 {
+                color: teal;
+                font-size: 25px;
+            }
+
+            h5 {
+                font-size: 20px;
+                margin-bottom: 1rem;
+            }
+
+            .size_1 {
+                font-size: 30px;
+                margin-top: -2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div>
+            <h1>LOGO</h1>
+        </div>
+
+        <ul>
+            <li><a href="../newaddtocart.html">Home</a></li>
+            <div class="cart">
+                <li>
+                    <a href="#"><i class="fa-sharp-duotone fa-solid fa-cart-arrow-down" id="cart_button"></i></a>
+                </li>
+                <p class="cart_number">0</p>
+            </div>
+        </ul>
+    </nav>
+
+    <section class="container">
+        <div class="card">
+            <div class="card_image">
+                <img src="../img/shop/3.jpg" alt="">
+            </div>
+            <hr id="hr">
+            <div class="card_content">
+                <p class="pro_name">Cotton Bags</p>
+                <p class="span">Rs.<span class="cart_price" id="cart_price">1999</span>/-</p>
+                <h4>30% Off</h4>
+                <h5>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae, temporibus? Lorem ipsum dolor
+                    sit amet consectetur, adipisicing elit. Eligendi, numquam.</h5>
+
+                <div class="size">
+                    <div class="size_1">Size:</div>
+                    <div class="size_2" onclick="sSize()">S</div>
+                    <div class="size_2" onclick="mSize()">M</div>
+                    <div class="size_2" onclick="lSize()">L</div>
+                    <div class="size_2" onclick="xlSize()">XL</div>
+                    <div class="size_2" onclick="xxlSize()">XXL</div>
+                </div>
+                <div class="buttons">
+                    <button class="btn">Add Cart</button>
+                    <button class="btn1"><a href="../payment.html">PAY</a></button>
+                </div>
+
+                <a class="a1" href="../newaddtocart.html"><i class="fa fa-arrow-left" aria-hidden="true"></i></a>
+            </div>
+        </div>
+        <script>
+            let price = document.getElementById("cart_price");
+            function sSize() {
+                price.innerHTML = 1999;
+            }
+            function mSize() {
+                price.innerHTML = 3599;
+            }
+            function lSize() {
+                price.innerHTML = 3699;
+            }
+            function xlSize() {
+                price.innerHTML = 4299;
+            }
+            function xxlSize() {
+                price.innerHTML = 5199;
+            }
+        </script>
+    </section>
+</body>
+
+</html>
